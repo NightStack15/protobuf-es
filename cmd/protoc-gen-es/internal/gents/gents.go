@@ -295,7 +295,7 @@ func generateWktMethods(f *protoplugin.GeneratedFile, message *protoplugin.Messa
 		f.P()
 	}
 	if ok, ref := gencommon.MatchWktDuration(message); ok {
-		f.P("    override fromJson(json: JsonValue, options?: Partial<", rt.JsonReadOptions, ">): this {")
+		f.P("    override fromJson(json: ", rt.JsonValue, ", options?: Partial<", rt.JsonReadOptions, ">): this {")
 		f.P(`        if (typeof json !== "string") {`)
 		f.P("            throw new Error(`cannot decode ", message.TypeName, " from JSON: ${proto3.json.debug(json)}`);")
 		f.P("        }")
@@ -437,7 +437,7 @@ func generateWktMethods(f *protoplugin.GeneratedFile, message *protoplugin.Messa
 		f.P(`        throw new Error("`, message.TypeName, ` must have a value");`)
 		f.P("    }")
 		f.P()
-		f.P("    override fromJson(json: JsonValue, options?: Partial<", rt.JsonReadOptions, ">): this {")
+		f.P("    override fromJson(json: ", rt.JsonValue, ", options?: Partial<", rt.JsonReadOptions, ">): this {")
 		f.P("        switch (typeof json) {")
 		f.P(`            case "number":`)
 		f.P(`                this.kind = { case: "`, ref.NumberValue.LocalName, `", value: json };`)
@@ -481,7 +481,7 @@ func generateWktMethods(f *protoplugin.GeneratedFile, message *protoplugin.Messa
 		f.P()
 	}
 	if ok, ref := gencommon.MatchWktTimestamp(message); ok {
-		f.P("    override fromJson(json: JsonValue, options?: Partial<", rt.JsonReadOptions, ">): this {")
+		f.P("    override fromJson(json: ", rt.JsonValue, ", options?: Partial<", rt.JsonReadOptions, ">): this {")
 		f.P(`        if (typeof json !== "string") {`)
 		f.P("            throw new Error(`cannot decode ", message.TypeName, " from JSON: ${", rt.ProtoN, ".json.debug(json)}`);")
 		f.P("        }")
@@ -567,7 +567,7 @@ func generateWktStaticMethods(f *protoplugin.GeneratedFile, message *protoplugin
 		f.P("    static now(): ", message.Symbol, " {")
 		f.P("        return ", message.Symbol, ".fromDate(new Date())")
 		f.P("    }")
-		f.P("")
+		f.P()
 		f.P("    static fromDate(date: Date): ", message.Symbol, " {")
 		f.P("        const ms = date.getTime();")
 		f.P("        return new ", message.Symbol, "({")
