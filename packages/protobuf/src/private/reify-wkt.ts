@@ -91,6 +91,8 @@ type DescWkt =
     };
 
 /**
+ * @deprecated please use reifyWkt from @bufbuild/protoplugin/ecmascript instead
+ *
  * Reifies a given DescMessage into a more concrete object representing its
  * respective well-known type.  The returned object will contain properties
  * representing the WKT's defined fields.
