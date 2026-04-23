@@ -32,7 +32,7 @@
     "@types/benchmark": "^2.1.5",
     "0x": "^5.7.0",
     "benchmark": "^2.1.4",
-    "long": "~5.2.3",
+    "long": "~5.3.2",
     "upstream-protobuf": "*"
   }
 }
