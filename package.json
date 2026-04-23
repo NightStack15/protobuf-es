@@ -27,7 +27,7 @@
   "devDependencies": {
     "@arethetypeswrong/cli": "^0.15.3",
     "@bufbuild/license-header": "^0.0.4",
-    "@types/node": "^20.11.19",
+    "@types/node": "^20.6.0",
     "@typescript-eslint/eslint-plugin": "^7.14.1",
     "@typescript-eslint/parser": "^7.14.1",
     "eslint": "^8.57.0",
